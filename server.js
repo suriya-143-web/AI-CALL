@@ -5,7 +5,7 @@ import { GoogleGenAI } from "@google/genai";
 
 const app = express();
 app.use(express.urlencoded({ extended: true }), express.json(), express.static("public"));
-
+app.get("/", (req, res) => res.sendFile(process.cwd() + "/index.html"));
 const { ADMIN_KEY, GEMINI_API_KEY, TWILIO_AUTH_TOKEN } = process.env;
 if (!ADMIN_KEY || !GEMINI_API_KEY || !TWILIO_AUTH_TOKEN) throw new Error("ADMIN_KEY, GEMINI_API_KEY, TWILIO_AUTH_TOKEN தேவை");
 const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
